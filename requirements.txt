@@ -1,8 +1,8 @@
 beautifulsoup4==4.13.4
-faiss-cpu==1.8.0
+faiss-cpu==1.7.4
 fastapi==0.115.12
 groq==0.28.0
-numpy==2.2.6
+numpy==1.26.4
 python-dotenv==1.0.1
 rank-bm25==0.2.2
 requests==2.32.3
