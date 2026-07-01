@@ -21,7 +21,7 @@ An AI-powered recommendation system that helps recruiters identify the most suit
 
 ## Tech Stack
 
-- Python 3.13
+- Python 3.11
 - FastAPI
 - FAISS
 - Sentence Transformers
