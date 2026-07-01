@@ -136,13 +136,18 @@ def search(query, top_k=5):
 
         for word in query_words:
 
+            # Exact keyword in assessment name
             if word in name:
-                keyword_bonus += 1.0
+               keyword_bonus += 2.5
 
             elif word in description:
-                keyword_bonus += 0.4
+               keyword_bonus += 1.0
 
-        final_score = float(similarity) + (keyword_bonus * 0.02)
+        # Small bonus if every query keyword appears in the name
+        if query_words and all(word in name for word in query_words):
+            keyword_bonus += 3.0
+
+        final_score = float(similarity) + (keyword_bonus * 0.05)
 
         ranked_results.append(
             (
@@ -168,26 +173,3 @@ def search(query, top_k=5):
         assessment
         for _, assessment in ranked_results[:top_k]
     ]
-
-
-if __name__ == "__main__":
-
-    query = input("Search: ")
-
-    results = search(query)
-
-    print("\nTop Matching Assessments\n")
-
-    for i, assessment in enumerate(results, start=1):
-
-        print("=" * 70)
-        print(f"{i}. {assessment['name']}")
-        print(f"URL        : {assessment['url']}")
-        print(f"Duration   : {assessment['duration']}")
-        print(f"Test Type  : {assessment['test_type']}")
-        print(f"Languages  : {', '.join(assessment['languages'])}")
-        print(f"Job Levels : {', '.join(assessment['job_levels'])}")
-
-        description = assessment["description"] or "N/A"
-
-        print(f"Description: {description}")

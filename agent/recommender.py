@@ -54,7 +54,7 @@ def filter_results(query, results):
 
                         minutes = int(duration.split()[0])
 
-                        if minutes <= number:
+                        if 0 < minutes <= number:
 
                             filtered.append(
                                 assessment
@@ -250,7 +250,6 @@ def recommend(messages):
             "recommendations": [],
             "end_of_conversation": True
         }
-
     # ----------------------------------
     # Fresh Search
     # ----------------------------------
@@ -259,6 +258,15 @@ def recommend(messages):
         corrected_query, assessments = _search_query(context.full_query)
     else:
         corrected_query, assessments = _search_query(context.latest_user_message)
+
+    # ----------------------------------
+    # Apply filters even on fresh searches
+    # ----------------------------------
+
+    filtered = filter_results(corrected_query, assessments)
+
+    if filtered:
+        assessments = filtered
 
     if not assessments:
 
